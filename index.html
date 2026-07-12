@@ -3,50 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>✨ Todo List - Vibe Coding 示例</title>
+    <title>Pro Todo</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
         <header class="header">
-            <h1>✨ Todo List</h1>
-            <p class="subtitle">Vibe Coding 风格示例</p>
+            <div>
+                <p class="eyebrow">任务面板</p>
+                <h1>Pro Todo</h1>
+            </div>
+            <span class="header-badge">Today</span>
+            <p class="subtitle">把今天真正重要的事留下来。</p>
         </header>
-        
-        <main class="todo-app">
-            <div class="input-section">
-                <input 
-                    type="text" 
-                    id="todoInput" 
-                    class="todo-input" 
-                    placeholder="添加新任务..."
+
+        <main class="todo-app" aria-label="待办任务">
+            <section class="input-section" aria-label="添加任务">
+                <input
+                    type="text"
+                    id="todoInput"
+                    class="todo-input"
+                    placeholder="输入一个新任务"
                     autocomplete="off"
+                    aria-label="新任务内容"
                 >
-                <button id="addBtn" class="add-btn">
-                    <span>+</span>
+                <button id="addBtn" class="add-btn" type="button" aria-label="添加任务" disabled>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
                 </button>
-            </div>
-            
-            <div class="filter-section">
-                <button class="filter-btn active" data-filter="all">全部</button>
-                <button class="filter-btn" data-filter="active">进行中</button>
-                <button class="filter-btn" data-filter="completed">已完成</button>
-            </div>
-            
-            <ul id="todoList" class="todo-list">
-                <!-- 待办事项将通过 JavaScript 动态添加 -->
+            </section>
+
+            <nav class="filter-section" aria-label="任务筛选">
+                <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">全部</button>
+                <button class="filter-btn" type="button" data-filter="active" aria-pressed="false">进行中</button>
+                <button class="filter-btn" type="button" data-filter="completed" aria-pressed="false">已完成</button>
+            </nav>
+
+            <ul id="todoList" class="todo-list" aria-live="polite">
+                <!-- Tasks are rendered by JavaScript. -->
             </ul>
-            
-            <div class="stats-section">
-                <span id="todoCount" class="todo-count">0 个任务</span>
-                <button id="clearBtn" class="clear-btn" disabled>清除已完成</button>
-            </div>
+
+            <section class="stats-section" aria-label="任务统计">
+                <div class="stats-grid">
+                    <span><strong id="activeCount">0</strong> 剩余</span>
+                    <span><strong id="completedCount">0</strong> 已完成</span>
+                    <span><strong id="totalCount">0</strong> 总计</span>
+                </div>
+                <button id="clearBtn" class="clear-btn" type="button" disabled>无已完成任务</button>
+            </section>
         </main>
-        
-        <footer class="footer">
-            <p>✨ Vibe Coding 风格：代码不仅要能运行，还要赏心悦目</p>
-        </footer>
+
+        <div id="undoToast" class="undo-toast" role="status" aria-live="polite" hidden>
+            <span id="undoMessage">任务已删除</span>
+            <button id="undoBtn" class="undo-btn" type="button">撤销</button>
+        </div>
     </div>
+
     <script src="app.js"></script>
 </body>
 </html>
